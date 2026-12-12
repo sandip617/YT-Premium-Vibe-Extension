@@ -96,6 +96,18 @@
     YTPV.toast('Blocked an ad-blocker warning', { duration: 2500 });
   }
 
+  /** Hide YouTube's "Experiencing interruptions? Find out why" toast (bottom-left). */
+  const INTERRUPT_RE = /experiencing interruptions|interruptions\?|বিঘ্ন|रुकावट/i;
+  function hideInterruptToast() {
+    const toasts = document.querySelectorAll('tp-yt-paper-toast, yt-notification-action-renderer');
+    for (const t of toasts) {
+      if (!INTERRUPT_RE.test(t.textContent || '')) continue;
+      const box = t.closest('tp-yt-paper-toast') || t;
+      box.style.setProperty('display', 'none', 'important');
+      box.setAttribute('aria-hidden', 'true');
+    }
+  }
+
   const trackPlaying = () => {
     const v = YTPV.getVideo();
     if (v) wasPlaying = !v.paused;
@@ -123,6 +135,7 @@
     onMutation() {
       watchPlayer();
       killEnforcement();
+      hideInterruptToast();
       if (inAd) clickSkip();
     }
   });
