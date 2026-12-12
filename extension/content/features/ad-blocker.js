@@ -99,9 +99,12 @@
   /** Hide YouTube's "Experiencing interruptions? Find out why" toast (bottom-left). */
   const INTERRUPT_RE = /experiencing interruptions|interruptions\?|বিঘ্ন|रुकावट/i;
   function hideInterruptToast() {
-    const toasts = document.querySelectorAll('tp-yt-paper-toast, yt-notification-action-renderer');
+    const toasts = document.querySelectorAll([
+      'tp-yt-paper-toast', 'yt-notification-action-renderer', 'ytd-popup-container [role="alert"]',
+      'ytd-popup-container [role="status"]', 'snackbar-container', 'yt-snackbar-view-model', 'ytd-snackbar'
+    ].join(','));
     for (const t of toasts) {
-      const box = t.closest('tp-yt-paper-toast') || t;
+      const box = t.closest('tp-yt-paper-toast, snackbar-container, yt-snackbar-view-model, ytd-snackbar') || t;
       if (INTERRUPT_RE.test(t.textContent || '')) {
         box.style.setProperty('display', 'none', 'important');
         box.setAttribute('data-ytpv-hidden', '');
