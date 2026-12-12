@@ -101,10 +101,15 @@
   function hideInterruptToast() {
     const toasts = document.querySelectorAll('tp-yt-paper-toast, yt-notification-action-renderer');
     for (const t of toasts) {
-      if (!INTERRUPT_RE.test(t.textContent || '')) continue;
       const box = t.closest('tp-yt-paper-toast') || t;
-      box.style.setProperty('display', 'none', 'important');
-      box.setAttribute('aria-hidden', 'true');
+      if (INTERRUPT_RE.test(t.textContent || '')) {
+        box.style.setProperty('display', 'none', 'important');
+        box.setAttribute('data-ytpv-hidden', '');
+      } else if (box.hasAttribute('data-ytpv-hidden') && !INTERRUPT_RE.test(box.textContent || '')) {
+        // YouTube reuses the same toast for other messages ("Saved to Watch later"): show those again.
+        box.style.removeProperty('display');
+        box.removeAttribute('data-ytpv-hidden');
+      }
     }
   }
 
