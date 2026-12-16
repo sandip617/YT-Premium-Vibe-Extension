@@ -1,4 +1,17 @@
+<p align="center">
+  <img src="YT%20Premium%20Vibe/YT%20Premium%20Vibe/Assets.xcassets/AppIcon.appiconset/mac-icon-128@1x.png" alt="YT Premium Vibe icon" width="96" />
+</p>
+
 # YT Premium Vibe
+
+<p>
+  <a href="https://github.com/sandip617/YT-Premium-Vibe-Extension/releases/latest"><img src="https://img.shields.io/github/v/release/sandip617/YT-Premium-Vibe-Extension?style=for-the-badge&label=Download&color=2FA084" alt="Latest release" /></a>
+  <img src="https://img.shields.io/badge/Safari-macOS-006CFF?style=for-the-badge&logo=safari&logoColor=white" alt="Safari on macOS" />
+  <img src="https://img.shields.io/badge/Chrome-Edge_%C2%B7_Brave-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Chrome, Edge, Brave" />
+  <img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge" alt="MIT License" />
+</p>
+
+**Install guide with pictures:** [itzsandippal.com/projects/yt-premium-vibe](https://itzsandippal.com/projects/yt-premium-vibe/)
 
 A Safari Web Extension for macOS (Manifest V3) that makes YouTube feel premium.
 It has 11 features in one extension, and each one can be turned on or off from a dark glass popup.
@@ -111,3 +124,7 @@ The app is signed for local use only, so on another Mac it must be allowed once 
 | AI: rate limit | The free tier allows a limited number of requests per minute. Wait and retry |
 
 See [TESTING.md](TESTING.md) for a per-feature checklist.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
