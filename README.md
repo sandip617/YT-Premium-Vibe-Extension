@@ -128,3 +128,5 @@ See [TESTING.md](TESTING.md) for a per-feature checklist.
 ## License
 
 MIT. See [LICENSE](LICENSE).
+
+Made by [Sandip Pal](https://itzsandippal.com).
